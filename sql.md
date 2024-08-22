@@ -1,3 +1,6 @@
+# Documentation
+[Table API & SQL](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/dev/table/overview/)
+
 ## Alter table
 Alters a table config (see create table)
 ```sql
