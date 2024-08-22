@@ -1,12 +1,12 @@
 ## Flink mode
 ### Batch
-You see all the results at once at the end of the batch
+Only bounded streams. You see all the results at once at the end of the batch
 ```sql
 set 'execution.runtime-mode' = 'batch';
 ```
 
 ### Streaming
-You see results as events arrive one by one
+Bounded or unbounded streams. You see results as events arrive one by one
 ```sql
 set 'execution.runtime-mode' = 'streaming';
 ```
