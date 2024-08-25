@@ -1,12 +1,27 @@
 ## Flink mode
 ### Batch
-Only bounded streams. You see all the results at once at the end of the batch
+* Only bounded streams. 
+* You see all the results at once at the end of the job.
+* Execution proceeds in stages, running as needed. Save some resources.
+* Failure recovery does a reset and full restart.
+* Exactly-once guarantees.
+* More efficient, less complex.
+
 ```sql
 set 'execution.runtime-mode' = 'batch';
 ```
 
 ### Streaming
-Bounded or unbounded streams. You see results as events arrive one by one
+* Bounded or unbounded streams.
+* You see results as events arrive.
+* Entire pipeline must be always running.
+* Failure recovery resumes from a recent snapshot.
+* Exactly once guarantee.
+* Monitoring and alerting.
+* Fraud detection.
+* More complex.
+
+
 ```sql
 set 'execution.runtime-mode' = 'streaming';
 ```
