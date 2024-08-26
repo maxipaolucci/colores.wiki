@@ -1,14 +1,15 @@
 ## Documentation
 [Table API & SQL](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/dev/table/overview/)
 
-## Alter table
-Alters a table config (see create table)
+## Alter
+### Alters a table config (see [create table from connector config](#create-table-from-connector)).
 ```sql
 ALTER TABLE `pageviews` SET ('rows-per-second' = '10');
 ```
 
-## Create table
-### This is using a generator called [flink-faker](https://github.com/knaufk/flink-faker)
+## Create
+### Create table from connector 
+This is using a generator called [flink-faker](https://github.com/knaufk/flink-faker)
 ```sql
 CREATE TABLE `bounded_pageviews` (
   `url` STRING,
@@ -77,7 +78,7 @@ The `Exchange` in the query plan is separating the two tasks in the job graph, o
 insert into <DESTINATION_TABLE> select * from <SOURCE_TABLE>;
 ```
 where:
-  * SOURCE_TABLE: The table map to a something that produces events. A connector, a topic. See [here](#create-table)
+  * SOURCE_TABLE: The table map to a something that produces events. A connector, a topic. See [here](#create-table-from-connector)
   * DESTINATION_TABLE: is a table map to a Kafka topic. See [here](#create-a-table-map-to-a-kafka-topic)
 
 ## Select
