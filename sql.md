@@ -2,7 +2,8 @@
 [Table API & SQL](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/dev/table/overview/)
 
 ## Alter
-### Alters a table config (see [create table from connector config](#create-table-from-connector)).
+### Alters a table config
+See [create table from connector config](#create-table-from-connector).
 ```sql
 ALTER TABLE `pageviews` SET ('rows-per-second' = '10');
 ```
