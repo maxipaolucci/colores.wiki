@@ -7,3 +7,6 @@ Nodes in the processing graph. "processor steps" are executed by "[operators](#o
 
 ## Operators
 Executes the tasks in the step.
+
+## Connectors
+The arrows in the graph. If the query is printed in the CLI using `EXPLAIN` you can see the connector named as `Exchange`
