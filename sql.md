@@ -96,3 +96,9 @@ This creates a job with two "processor steps" (see [theory](./theory#processor-s
 ```sql
 select count(*) from <TABLE_NAME> where browser = 'firefox'; 
 
+## Show
+### Show tables
+Shows a list of all tables in Flink.
+```sql
+show tables;
+```
