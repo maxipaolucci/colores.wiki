@@ -27,6 +27,31 @@ WITH (
 );
 ```
 
+### Create a table map to a Kafka topic
+This command only creates a table in Flink map to the specified topic, but doesn't not start sending events to it until we trigger with an [insert command](#insert-from-select-to-topic).
+
+```sql
+CREATE TABLE pageviews_kafka (
+  `url` STRING,
+  `user_id` STRING,
+  `browser` STRING,
+  `ts` TIMESTAMP(3)
+) WITH (
+  'connector' = 'kafka',
+  'topic' = '<TOPIC_NAME>',
+  'properties.group.id' = '<GROUP_ID>',
+  'scan.startup.mode' = 'earliest-offset',
+  'properties.bootstrap.servers' = '<BOOTSTRAP_SERVER>',
+  'properties.security.protocol' = 'SASL_SSL',
+  'properties.sasl.mechanism' = 'PLAIN',
+  'properties.sasl.jaas.config' = 'org.apache.kafka.common.security.plain.PlainLoginModule required username="<API_KEY>" password="<API_SECRET>";',
+  'value.format' = 'json',
+  'sink.partitioner' = 'fixed'
+);
+```
+where:
+  * API_KEY/API_SECRET: the credentials for the Kafka cluster.
+
 ## Explain
 Use `EXPLAIN` to obtain low level information of how the query is interpreted and processed by Flink jobs. See more in [docs](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/sql/explain/).
 ```sql
@@ -45,6 +70,15 @@ GroupAggregate(select=[COUNT(*) AS EXPR$0])
 ...
 ```
 The `Exchange` in the query plan is separating the two tasks in the job graph, one of which is getting the input from the source and selecting the appropriate fields (all of them, in this case, since we did `select *`), and the other task is computing the grouped aggregation.
+
+## Insert
+### Insert from select to topic
+```sql
+insert into <DESTINATION_TABLE> select * from <SOURCE_TABLE>;
+```
+where:
+  * SOURCE_TABLE: The table map to a something that produces events. A connector, a topic. See [here](#create-table)
+  * DESTINATION_TABLE: is a table map to a Kafka topic. See [here](#create-a-table-map-to-a-kafka-topic)
 
 ## Select
 ### Select 10 rows from table
