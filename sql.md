@@ -94,7 +94,12 @@ where:
 ### Select count(*)
 This creates a job with two "processor steps" (see [theory](./theory#processor-steps)) one for the select to filter the data and the other for executing the count(*) operation.
 ```sql
-select count(*) from <TABLE_NAME> where browser = 'firefox'; 
+select count(*) from <TABLE_NAME> where <COLUMN> = <SOME_VALUE>; 
+```
+### Select count grouping by field
+```sql
+select <COLUMN_A>, count(*) from <TABLE_NAME> group by <COLUMN_A>;
+```
 
 ## Show
 ### Show tables
