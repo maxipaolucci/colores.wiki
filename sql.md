@@ -48,9 +48,15 @@ The `Exchange` in the query plan is separating the two tasks in the job graph, o
 
 ## Select
 ### Select 10 rows from table
+This creates a job with a single "processor step" (see [theory](./theory#processor-steps))
 ```sql
 select * from <TABLE_NAME> limit 10;
 ```
 where:
   * TABLE_NAME: the name of the table.
+
+### Select count(*)
+This creates a job with two "processor steps" (see [theory](./theory#processor-steps)) one for the select to filter the data and the other for executing the count(*) operation.
+```sql
+select count(*) from <TABLE_NAME> where browser = 'firefox'; 
 
