@@ -33,3 +33,24 @@ Check this [video](https://developer.confluent.io/courses/apache-flink/stateful-
 
 
 ![image](https://github.com/user-attachments/assets/8a6031c0-9a87-41f6-b162-b8fdd543964b)
+
+## Windowing
+What Flink SQL needs in order to safely implement windowing (i.e., windows that **will be cleaned up** once they're no longer changing) is
+* an input table that is append-only 
+* and a designated `timestamp` column with timestamps that are known to be advancing
+
+Flink SQL calls a `timestamp` column like this a time attribute, and time attributes come in two flavors: **processing time** (also known as wall clock time) and **event time**. i.e.: when we're counting page views per second, the distinction is this:
+* When windowing with **processing time**, a page view is counted based on the second during which it is processed, rather than when it occurred.
+* When windowing with **event time**, a page view is counted based on when it occured, rather than when it is processed.
+
+When using a time attribute column based on processing time, it's obvious that time will be advancing.
+
+On the other hand, working with event time is trickier: just because a table has a `timestamp` column doesn't necessarily imply that those timestamps are advancing. For example, our `pageviews` table could have a `created_at` column indicating when the page was created. The order in which pages are created has little (if anything) to do with the order in which they are viewed.
+
+To deal with this, Flink relies something called **watermarks** to measure the progress of **event time**.
+
+When working with windows that use processing time, this requires adding a `timestamp` column that is tied to the system's time-of-day clock. This processing-time-based `timestamp` column is an example of a **computed** column, meaning a column whose value is computed, rather than being physically present in the event stream. In this case we want to use the built-in `PROCTIME()` function. You can add such a column to the pageviews table like this:
+
+```sql
+ALTER TABLE pageviews ADD `proc_time` AS PROCTIME();
+```
