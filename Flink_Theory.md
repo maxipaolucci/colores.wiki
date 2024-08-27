@@ -80,3 +80,6 @@ What you're seeing is that the table returned by the `TUMBLE` function has `wind
 
 `GROUP BY window_start` aggregates together all of the pageview events assigned to each window, making it easy to compute any type of aggregation function on these windows, such as counting.
 
+Further reading
+* [Time attributes](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/concepts/time_attributes/)
+* [Example queries for windowing](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/sql/queries/window-agg/)
