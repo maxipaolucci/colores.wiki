@@ -2,6 +2,11 @@
 [Table API & SQL](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/dev/table/overview/)
 
 ## Alter
+### Adds column to a table
+In this case we add a computed column to a table. A column which valued is computed rather than come in the event
+```sql
+ALTER TABLE <TABLE_NAME> ADD `proc_time` AS PROCTIME();
+```
 ### Alters a table config
 See [create table from connector config](#create-table-from-connector).
 ```sql
