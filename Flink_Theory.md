@@ -54,3 +54,29 @@ When working with windows that use processing time, this requires adding a `time
 ```sql
 ALTER TABLE pageviews ADD `proc_time` AS PROCTIME();
 ```
+
+With this column, Flink SQL includes special operations for windowing, which we can now take advantage of. This requires setting up the query in a particular way, using one of the built-in window functions, such as `TUMBLE`
+
+```sql
+SELECT
+  window_start, count(url) AS cnt
+FROM TABLE(
+  TUMBLE(TABLE pageviews, DESCRIPTOR(proc_time), INTERVAL '1' SECOND))
+GROUP BY window_start;
+```
+
+The built-in `TUMBLE` function used in this query is an example of a table-valued function. This function takes three parameters
+* a table descriptor (`TABLE pageviews`)
+* a column descriptor for the time attribute (`DESCRIPTOR(proc_time)`)
+* a time interval to use for windowing (one second)
+and it returns a new table based on the input table, but with two additional columns added to aid with windowing. To see how this works, try executing this part of the windowing query on its own:
+
+```sql
+SELECT *
+FROM TABLE(TUMBLE(TABLE pageviews, DESCRIPTOR(proc_time), INTERVAL '1' SECOND));
+```
+
+What you're seeing is that the table returned by the `TUMBLE` function has `window_start` and `window_end` columns indicating which one-second-long window each `pageview` event has been assigned to.
+
+`GROUP BY window_start` aggregates together all of the pageview events assigned to each window, making it easy to compute any type of aggregation function on these windows, such as counting.
+
