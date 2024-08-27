@@ -59,6 +59,12 @@ CREATE TABLE pageviews_kafka (
 where:
   * API_KEY/API_SECRET: the credentials for the Kafka cluster.
 
+## Describe
+### Describe a table to see its columns and types
+```sql
+describe <TABLE_NAME>;
+```
+
 ## Explain
 Use `EXPLAIN` to obtain low level information of how the query is interpreted and processed by Flink jobs. See more in [docs](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/sql/explain/).
 ```sql
