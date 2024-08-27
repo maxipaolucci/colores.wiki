@@ -23,3 +23,13 @@ GroupAggregate(select=[COUNT(*) AS EXPR$0])
 ...
 ```
 The `Exchange` in the query plan is separating the two tasks in the job graph, one of which is getting the input from the source and selecting the appropriate fields (all of them, in this case, since we did `select *`), and the other task is computing the grouped aggregation.
+
+## Stateful vs Stateless
+**Stateless** operations doesn't required to store information in a state, they can be process in memory on the fly.
+
+**Stateful** operations as `count()`, `GROUP BY` require to store partial info in a state in a local cache and also Flink uses S3 to store from time to time the cache state to be able to recover in cases of unexpected shutdown. This is only problematic in streaming mode if we don't know the amout of storage is required for keep the state indefinitely. But we can use time-windowed queries which solve this problem and queries are more performant. 
+
+Check this [video](https://developer.confluent.io/courses/apache-flink/stateful-stream-processing/). 
+
+
+![image](https://github.com/user-attachments/assets/8a6031c0-9a87-41f6-b162-b8fdd543964b)
