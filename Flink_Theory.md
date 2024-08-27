@@ -27,7 +27,7 @@ The `Exchange` in the query plan is separating the two tasks in the job graph, o
 ## Stateful vs Stateless
 **Stateless** operations doesn't required to store information in a state, they can be process in memory on the fly.
 
-**Stateful** operations as `count()`, `GROUP BY` require to store partial info in a state in a local cache and also Flink uses S3 to store from time to time the cache state to be able to recover in cases of unexpected shutdown. This is only problematic in streaming mode if we don't know the amout of storage is required for keep the state indefinitely. But we can use time-windowed queries which solve this problem and queries are more performant. 
+**Stateful** operations as `count()`, `GROUP BY` require to store partial info in a state in a local cache and also Flink uses S3 to store from time to time the cache state to be able to recover in cases of unexpected shutdown. This could be problematic in `streaming` mode if we don't know the amount of storage required for keep the state indefinitely i.e.: we have a `GROUP BY` a column that could have billions of different values (which is not a problem if the column could have a bounded amount of different values as a person age (something between 1 and 120)). We can solve this problem using `time-windowed` queries which are also more performant. 
 
 Check this [video](https://developer.confluent.io/courses/apache-flink/stateful-stream-processing/). 
 
