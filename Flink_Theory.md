@@ -35,21 +35,27 @@ Check this [video](https://developer.confluent.io/courses/apache-flink/stateful-
 ![image](https://github.com/user-attachments/assets/8a6031c0-9a87-41f6-b162-b8fdd543964b)
 
 ## Windowing
+With windowing, in `streaming` mode, we can process events more effectively to solve the potential issues that will introduce **stateful** unbounded queries as explained in [Stateful vs Stateless](#stateful-vs-stateless) section. 
+
+When using windowing: 
+* results are not delivered until the window is closed (which could involve some time delay tradeoff against performance if you really care about real-time events). 
+* Also some events could be dropped in specific types of windows. [See watermarks](#watermarks) section.
+
 What Flink SQL needs in order to safely implement windowing (i.e., windows that **will be cleaned up** once they're no longer changing) is
 * an input table that is append-only 
 * and a designated `timestamp` column with timestamps that are known to be advancing
 
 Flink SQL calls a `timestamp` column like this a time attribute, and time attributes come in two flavors: **processing time** (also known as wall clock time) and **event time**. i.e.: when we're counting page views per second, the distinction is this:
 * When windowing with **processing time**, a page view is counted based on the second during which it is processed, rather than when it occurred.
-* When windowing with **event time**, a page view is counted based on when it occured, rather than when it is processed.
+* When windowing with **event time**, a page view is counted based on when it occurred, rather than when it is processed.
 
-When using a time attribute column based on processing time, it's obvious that time will be advancing.
+[See Event time vs Processing time](#event-time-vs-processing-time) section.
 
-On the other hand, working with event time is trickier: just because a table has a `timestamp` column doesn't necessarily imply that those timestamps are advancing. For example, our `pageviews` table could have a `created_at` column indicating when the page was created. The order in which pages are created has little (if anything) to do with the order in which they are viewed.
+When using a time attribute column based on **processing time**, it's obvious that time will be always advancing.
 
-To deal with this, Flink relies something called **watermarks** to measure the progress of **event time**.
+On the other hand, working with **event time** is trickier: just because a table has a `timestamp` column doesn't necessarily imply that those timestamps are advancing. As the problem explained in [Event time vs Processing time](#event-time-vs-processing-time). To deal with this, Flink relies something called **[watermarks](#watermarks)** to measure the progress of **event time**.
 
-When working with windows that use processing time, this requires adding a `timestamp` column that is tied to the system's time-of-day clock. This processing-time-based `timestamp` column is an example of a **computed** column, meaning a column whose value is computed, rather than being physically present in the event stream. In this case we want to use the built-in `PROCTIME()` function. You can add such a column to the pageviews table like this:
+When working with windows that use **processing time**, this requires adding a `timestamp` column that is tied to the system's time-of-day clock. This processing-time-based `timestamp` column is an example of a **computed** column, meaning a column whose value is computed, rather than being physically present in the event stream. In this case we want to use the built-in `PROCTIME()` function. You can add such a column to i.e. the `pageviews` table like this:
 
 ```sql
 ALTER TABLE pageviews ADD `proc_time` AS PROCTIME();
@@ -83,3 +89,19 @@ What you're seeing is that the table returned by the `TUMBLE` function has `wind
 Further reading
 * [Time attributes](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/concepts/time_attributes/)
 * [Example queries for windowing](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/sql/queries/window-agg/)
+
+## Event time vs Processing time
+* **event time**: when the event was created or recorded at its original source.
+* **processing time**: when the event, later on, is being processed. This time varies between applications.
+
+**Event time** is generally preferred because it is consistent and working with it should produce deterministic results. **Processing time** can be simpler to work with and so it is sometimes chosen for that reason. 
+
+The problem is that working with **event time** could yield to out of order events if the processing for an earlier event takes longer than the processing for a later one. The solution for this problem, only occasioned by using **event time** streaming can be solved using what it is called **[watermarks](#watermarks)** 
+
+## watermarks
+When using **event time** based timestamp for [windowing](#windowing) watermarks are used to solve the possibly "out of order" of events happening while events goes through different processing times by parallel [processor steps](#processor-steps) in your application. [See course explanation here](https://youtu.be/sdhwpUAjqaI?si=4ssTGBTRrIoCrlvK&t=54).
+
+A watermark is used to build some kind of heuristic to assume when a window is "probably" complete, meaning all events that must fall in the window based on its **event time** was already added to it. This is an approximation that we can tune negotiating a tradeoff between fastest delivery of results (when the window closes) vs losing the less amount of events (considering that an event that doesn't make it the window is dropped).
+
+
+
