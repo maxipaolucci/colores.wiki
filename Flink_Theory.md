@@ -103,7 +103,28 @@ When using **event time** based timestamp for [windowing](#windowing) watermarks
 
 A **watermark** is used to build some kind of heuristic to assume when a window is "probably" complete, meaning all events that must fall in the window based on its **event time** was already added to it. This is an approximation that we can tune negotiating a tradeoff between fastest delivery of results (when the window closes) vs losing the less amount of events (considering that an event that doesn't make it the window is dropped). Is about making an assumption about how out-of-order the stream could be. A **watermark** is the max timestamp seen so far, minus this out-of-orderness estimate.
 
+In the following image the out-of-orderness assumption made is 5 minutes.
 ![image](https://github.com/user-attachments/assets/a67d0e56-7ff2-4422-9ff2-83c316dca30f)
 
+In the previous image the assumed out-of-orderness made of 5 minutes worked perfectly, but could not be always the case.
 
+Details:
+* using 5 minutes is for the purpose of the example, but it is exagerated, results will take 5 minutes longer to produce results.
+* the actual formula Flink uses is: `max_timestamp - out_of_orderness - 1ms`
+* Thecknically speaking, there's always a watermark. If you see in the metrics, you may see -9223372036854775808, this is a very small number used by Flink implementation if not defined. I means the watermark generator hasn't seen any event yet.
 
+### Troubleshooting
+- If the stream is not producing results could be related to bad use of **watermarks**. To debug this as the problem you can try switching from **event time** to **processing time** which doesn't uses **watermarks**, if works then something is wrong with the **watermarks**.
+- Streams/partitions that are idle do not advance the watermark. This prevents windows from producing results. Solutions might be:
+  - Balance the partitions so none are empty or idle.
+  - Send keep-alive events.
+  - Configure the watermarking to use idleness detection. Flink then will ignore idle partitions.
+
+### Summary
+- Not needed when using **processing time** (wall clock) for events.
+- Not needed for `batch` mode processing.
+- Are needed for triggering actions based on **event time**, e.g. closing a window.
+- Provide control over the tradeoff between completeness and latency. Big out-of-orderness assumptions more latency but you guarantee capturing all the events, small out-of-orderness less latency but might lose events.
+- Flink SQL drops late events; the DataStream API offers more control.
+- Potentially sources that might become idle need special attention.
+ 
