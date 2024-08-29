@@ -124,7 +124,7 @@ WITH (
   'fields.ts.expression' =  '#{date.past ''5'',''1'',''SECONDS''}'
 );
 ```
-In the previous example, the ts field is generated with the [Faker](https://developer.confluent.io/courses/apache-flink/stream-processing-exercise/#experiment-with-batch-and-streaming) generator with an expresion that generates a timestamp between `1` and `5` seconds in the past. So our max `out-of-orderness` would be at most `5` seconds, that is what we set in the `WATERMARK` expression.
+In the previous example, the ts field is generated with the [Flink Faker](./flink#flink-faker) generator with an expresion that generates a timestamp between `1` and `5` seconds in the past. So our max `out-of-orderness` would be at most `5` seconds, that is what we set in the `WATERMARK` expression.
  
 ### Troubleshooting
 - If the stream is not producing results could be related to bad use of **watermarks**. To debug this as the problem you can try switching from **event time** to **processing time** which doesn't uses **watermarks**, if works then something is wrong with the **watermarks**.
