@@ -4,6 +4,7 @@
 ## Pages
 * [Configuration](./configuration)
 * [SQL](./sql)
+* [Theory](./theory)
 
 ## Flink Faker
 * [Source](https://github.com/knaufk/flink-faker)
