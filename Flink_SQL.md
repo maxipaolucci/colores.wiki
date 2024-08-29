@@ -69,6 +69,9 @@ CREATE TABLE pageviews_kafka (
   'sink.partitioner' = 'fixed'
 );
 ```
+where:
+  * API_KEY/API_SECRET: the credentials for the Kafka cluster.
+
 ### Creates a table with a watermark attached to a timestamp column
 ```sql
 CREATE TABLE `pageviews` (
@@ -81,9 +84,6 @@ WITH (
   'fields.ts.expression' =  '#{date.past ''5'',''1'',''SECONDS''}'
 );
 ```
-
-where:
-  * API_KEY/API_SECRET: the credentials for the Kafka cluster.
 
 ## Describe
 ### Describe a table to see its columns and types
