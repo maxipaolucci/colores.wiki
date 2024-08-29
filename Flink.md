@@ -1,5 +1,7 @@
 ## Flink Documentation
-[Documentation](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/concepts/overview/)
+* [Documentation](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/concepts/overview/)
+* [Table API & SQL](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/dev/table/overview/)
+* [Sample queries](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/dev/table/sql/queries/overview/)
 
 ## Pages
 * [Configuration](./flink_configuration)
