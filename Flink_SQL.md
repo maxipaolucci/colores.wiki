@@ -84,6 +84,7 @@ WITH (
   'fields.ts.expression' =  '#{date.past ''5'',''1'',''SECONDS''}'
 );
 ```
+For explanation read more about watermarks [here](./flink_theory#watermarks).
 
 ## Describe
 ### Describe a table to see its columns and types
