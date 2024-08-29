@@ -2,3 +2,6 @@
 * [Documentation](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/concepts/overview/)
 * [Configuration](./configuration)
 * [SQL](./sql)
+* Flink Faker
+  * [Source](https://github.com/knaufk/flink-faker)
+  * [How to use it](https://developer.confluent.io/courses/apache-flink/stream-processing-exercise/#experiment-with-batch-and-streaming)
