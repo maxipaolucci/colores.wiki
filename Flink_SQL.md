@@ -4,9 +4,21 @@
 
 ## Alter
 ### Adds column to a table
-In this case we add a computed column to a table. A column which valued is computed rather than come in the event
+
 ```sql
+-- In this case we add a computed column to a table. A column which valued is computed rather than come in the event
 ALTER TABLE <TABLE_NAME> ADD `proc_time` AS PROCTIME();
+
+-- adds a watermark attached to an existent timestamp `ts` column
+ALTER TABLE MyTable ADD WATERMARK FOR ts AS ts - INTERVAL '3' SECOND
+
+-- adds multiple things
+ALTER TABLE MyTable ADD (
+    log_ts STRING COMMENT 'log timestamp string' FIRST,
+    ts AS TO_TIMESTAMP(log_ts) AFTER log_ts,
+    PRIMARY KEY (id) NOT ENFORCED,
+    WATERMARK FOR ts AS ts - INTERVAL '3' SECOND
+);
 ```
 ### Alters a table config
 See [create table from connector config](#create-table-from-connector).
