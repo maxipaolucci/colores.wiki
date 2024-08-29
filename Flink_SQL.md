@@ -16,7 +16,7 @@ ALTER TABLE `pageviews` SET ('rows-per-second' = '10');
 
 ## Create
 ### Create table from connector 
-This is using a generator called **flink-faker** (See how to use it in [home links](./flink#flink-faker))
+This is using a generator called **flink-faker** (See how to use it in [Flink homepage](./flink#flink-faker))
 ```sql
 CREATE TABLE `bounded_pageviews` (
   `url` STRING,
