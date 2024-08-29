@@ -107,12 +107,25 @@ In the following image the out-of-orderness assumption made is 5 minutes.
 ![image](https://github.com/user-attachments/assets/a67d0e56-7ff2-4422-9ff2-83c316dca30f)
 
 In the previous image the assumed out-of-orderness made of 5 minutes worked perfectly, but could not be always the case.
-
-Details:
 * using 5 minutes is for the purpose of the example, but it is exagerated, results will take 5 minutes longer to produce results.
 * the actual formula Flink uses is: `max_timestamp - out_of_orderness - 1ms`
-* Thecknically speaking, there's always a watermark. If you see in the metrics, you may see -9223372036854775808, this is a very small number used by Flink implementation if not defined. I means the watermark generator hasn't seen any event yet.
+* Thechnically speaking, there's always a watermark. If you see in the metrics, you may see -9223372036854775808, this is a very small number used by Flink implementation if not defined. I means the watermark generator hasn't seen any event yet.
 
+### Usage
+To define a watermark we do something like
+```sql
+CREATE TABLE `pageviews` (
+  ... -- other fields
+  `ts` TIMESTAMP(3),
+  WATERMARK FOR `ts` AS ts - INTERVAL '5' SECOND
+)
+WITH (
+  ...  -- other properties the same as before
+  'fields.ts.expression' =  '#{date.past ''5'',''1'',''SECONDS''}'
+);
+```
+In the previous example, the ts field is generated with the [Faker](https://developer.confluent.io/courses/apache-flink/stream-processing-exercise/#experiment-with-batch-and-streaming) generator with an expresion that generates a timestamp between `1` and `5` seconds in the past. So our max `out-of-orderness` would be at most `5` seconds, that is what we set in the `WATERMARK` expression.
+ 
 ### Troubleshooting
 - If the stream is not producing results could be related to bad use of **watermarks**. To debug this as the problem you can try switching from **event time** to **processing time** which doesn't uses **watermarks**, if works then something is wrong with the **watermarks**.
 - Streams/partitions that are idle do not advance the watermark. This prevents windows from producing results. Solutions might be:
@@ -127,4 +140,4 @@ Details:
 - Provide control over the tradeoff between completeness and latency. Big out-of-orderness assumptions more latency but you guarantee capturing all the events, small out-of-orderness less latency but might lose events.
 - Flink SQL drops late events; the DataStream API offers more control.
 - Potentially sources that might become idle need special attention.
- 
+- the actual formula Flink uses is: `max_timestamp - out_of_orderness - 1ms`
