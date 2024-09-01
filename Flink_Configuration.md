@@ -39,7 +39,9 @@ set 'sql-client.execution.result-mode' = 'changelog';
 
 ## Watermarks
 ### Idle partitions
-This is how to configure Flink to be able to workout the problem when using watermarks with idle partitions. Set Flink to ignore those after a timeout elapsed. See [here]() for more context of when to use this setting.
+This is how to configure Flink to be able to workout the problem when using watermarks with idle partitions. Set Flink to ignore those after a timeout elapsed. See [here](./flink_theory#troubleshooting) for more context of when to use this setting.
 ```sql
-set 'table.exec.source.idle-timeout' = '2000';
+set 'table.exec.source.idle-timeout' = '<MS_TIMEOUT>';
 ```
+Where:
+  * MS_TIMEOUT: the amount of milliseconds to wait. i.e.: `2000`
