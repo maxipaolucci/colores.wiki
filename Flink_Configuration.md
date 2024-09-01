@@ -21,7 +21,6 @@ set 'execution.runtime-mode' = 'batch';
 * Fraud detection.
 * More complex.
 
-
 ```sql
 set 'execution.runtime-mode' = 'streaming';
 ```
@@ -36,4 +35,11 @@ set 'sql-client.execution.result-mode' = 'table';
 It shows a little more. Shows the internal operation happening in the sink table. This won't affect the internal behavior of the runtime, but it will change how the SQL Client displays the results. In `changelog` mode, the SQL Client doesn't just update the "row" in place, but instead displays each message in the stream of updates it's receiving from the Flink SQL runtime.
 ```sql
 set 'sql-client.execution.result-mode' = 'changelog';
+```
+
+## Watermarks
+### Idle partitions
+This is how to configure Flink to be able to workout the problem when using watermarks with idle partitions. Set Flink to ignore those after a timeout elapsed. See [here]() for more context of when to use this setting.
+```sql
+set 'table.exec.source.idle-timeout' = '2000';
 ```
