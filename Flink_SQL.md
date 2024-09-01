@@ -120,6 +120,40 @@ where:
   * SOURCE_TABLE: The table map to a something that produces events. A connector, a topic. See [here](#create-table-from-connector)
   * DESTINATION_TABLE: is a table map to a Kafka topic. See [here](#create-a-table-map-to-a-kafka-topic)
 
+## Match Recognize
+Besides windowing, another operation that requires paying attention to time is pattern matching. For example, a pattern might involve finding users who first did one thing, and then another -- which requires that we first sort the stream by time, so that the pattern matching engine can process the event stream in the order in which the events actually occurred.
+
+With streams that use processing time, the events are already (automatically) in order, but with **event time**, sorting doesn't come for free, and requires **watermarks**.
+
+Flink SQL includes support for `MATCH_RECOGNIZE`, which is a part of the SQL standard that makes it much easier to implement pattern matching.
+
+The query below finds cases where users had two `pageview` events using two different browsers within one second. In this query, `PARTITION BY user_id` specifies that the matching is to be done independently for each user. `ORDER BY ts` indicates which column to use as the time attribute for sorting. The `PATTERN` and `DEFINE` clauses establish the pattern to be matched.
+```sql
+SELECT *
+FROM pageviews
+    MATCH_RECOGNIZE (
+      PARTITION BY user_id
+      ORDER BY ts
+      MEASURES
+        A.browser AS browser1,
+        B.browser AS browser2,
+        A.ts AS ts1,
+        B.ts AS ts2
+      PATTERN (A B) WITHIN INTERVAL '1' SECOND
+      DEFINE
+        A AS true,
+        B AS B.browser <> A.browser
+    );
+```
+In this case, the pattern will match any two events A and B (for the same `user_id`), where B comes immediately after A (and within one second), and the two events used different browsers (`B.browser <> A.browser`).
+
+The `MEASURES` clause is defining the columns that will be included in the result, in addition to the `user_id` (which is included automatically).
+
+`MATCH_RECOGNIZE` is much more powerful than this example suggests. See [the documentation](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/sql/queries/match_recognize) for more examples and details.
+
+While the query above is running, take a look in the Flink UI, which is at http://localhost:8081/. When you examine the job for this query, you will see that it has watermarks, and they are advancing:
+![image](https://github.com/user-attachments/assets/09ed9670-fbaf-433a-b47a-06af92a67039)
+
 ## Select
 ### Select 10 rows from table
 This creates a job with a single "processor step" (see [theory](./flink_theory#processor-steps))
