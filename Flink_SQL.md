@@ -51,6 +51,7 @@ WITH (
 
 ### Create a table map to a Kafka topic
 This command only creates a table in Flink map to the specified topic, but doesn't not start sending events to it until we trigger with an [insert command](#insert-from-select-to-topic).
+See this [documentation](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/connectors/table/kafka/) for more properties.
 
 ```sql
 CREATE TABLE pageviews_kafka (
@@ -68,7 +69,6 @@ CREATE TABLE pageviews_kafka (
   'properties.sasl.mechanism' = 'PLAIN',
   'properties.sasl.jaas.config' = 'org.apache.kafka.common.security.plain.PlainLoginModule required username="<API_KEY>" password="<API_SECRET>";',
   'value.format' = 'json',
-  'sink.partitioner' = 'fixed'
 );
 ```
 where:
