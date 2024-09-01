@@ -14,7 +14,7 @@
 
 ## Flink environment (docker)
 With Docker running, do the following steps to get the Flink SQL CLI running:
-```sh
+```shell
 git clone https://github.com/confluentinc/learn-apache-flink-101-exercises.git
 cd learn-apache-flink-101-exercises
 docker compose up --build -d
