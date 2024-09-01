@@ -124,7 +124,7 @@ where:
 ## Match Recognize
 Besides windowing, another operation that requires paying attention to time is pattern matching. For example, a pattern might involve finding users who first did one thing, and then another -- which requires that we first sort the stream by time, so that the pattern matching engine can process the event stream in the order in which the events actually occurred.
 
-With streams that use processing time, the events are already (automatically) in order, but with **event time**, sorting doesn't come for free, and requires **watermarks**.
+With streams that use processing time, the events are already (automatically) in order, but with **event time**, sorting doesn't come for free, and requires **watermarks** column defined in your table (see [Creates a table with a watermark attached to a timestamp column](Creates-a-table-with-a-watermark-attached-to-a-timestamp-column) or [Adds column to a table](adds-column-to-a-table)). 
 
 Flink SQL includes support for `MATCH_RECOGNIZE`, which is a part of the SQL standard that makes it much easier to implement pattern matching.
 
