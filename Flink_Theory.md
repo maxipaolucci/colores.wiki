@@ -129,9 +129,9 @@ In the previous example, the ts field is generated with the [Flink Faker](./flin
 ### Troubleshooting
 - If the stream is not producing results could be related to bad use of **watermarks**. To debug this as the problem you can try switching from **event time** to **processing time** which doesn't uses **watermarks**, if works then something is wrong with the **watermarks**.
 - Streams/partitions that are idle do not advance the watermark. This prevents windows from producing results. Solutions might be:
-  - Balance the partitions so none are empty or idle.
+  - Balance the partitions so none are empty or idle. i.e.: define the table to use `sink.partitioner = 'default'`. See [here](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/connectors/table/kafka/#connector-options) for options.
   - Send keep-alive events.
-  - Configure the watermarking to use idleness detection. Flink then will ignore idle partitions.
+  - Configure the watermarking to use idleness detection. Flink then will ignore idle partitions. See [here](./flink_configuration#idle-partitions)
 
 ### Summary
 - Not needed when using **processing time** (wall clock) for events.
