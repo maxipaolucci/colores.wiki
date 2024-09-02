@@ -113,6 +113,8 @@ Further reading
 The problem is that working with **event time** could yield to out of order events if the processing for an earlier event takes longer than the processing for a later one. The solution for this problem, only occasioned by using **event time** streaming can be solved using what it is called **[watermarks](#watermarks)** 
 
 ## Watermarks
+The main role of watermarks is to enable time-baed operations, like windowing, to produce the results when the time is right. Otherwise, when th stream is out-of-order, it can be difficult to know how long to wait for events that may, or may not, still arrive.
+
 When using **event time** based timestamp for [windowing](#windowing), watermarks are used to solve the possibly "out of order" of events happening while events goes through different processing times by parallel [processor steps](#processor-steps) in your application. [See course explanation here](https://youtu.be/sdhwpUAjqaI?si=4ssTGBTRrIoCrlvK&t=54).
 
 A **watermark** is used to build some kind of heuristic to assume when a window is "probably" complete, meaning all events that must fall in the window based on its **event time** was already added to it. This is an approximation that we can tune negotiating a tradeoff between fastest delivery of results (when the window closes) vs losing the less amount of events (considering that an event that doesn't make it the window is dropped). Is about making an assumption about how out-of-order the stream could be. A **watermark** is the max timestamp seen so far, minus this out-of-orderness estimate.
