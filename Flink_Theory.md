@@ -1,14 +1,15 @@
-## Job
+## Pieces
+### Job
 A collection of processor steps to accomplish a task. Controlled by the Job manager and tasks where to execute the actions. 
 
-## Processor steps
+### Processor steps
 Nodes in the processing graph. "processor steps" are executed by "[operators](#operators)". 
 ![image](https://github.com/user-attachments/assets/137fb57d-fb28-4f2e-9c0a-929b15b5372a)
 
-## Operators
+### Operators
 Executes the tasks in the step.
 
-## Connectors
+### Connectors
 The arrows in the graph. If the query is printed in the CLI using `EXPLAIN` you can see the connector named as `Exchange`.
 i.e.: for the graph represented in [processor steps](#processor-steps) section:
 ```
@@ -23,6 +24,19 @@ GroupAggregate(select=[COUNT(*) AS EXPR$0])
 ...
 ```
 The `Exchange` in the query plan is separating the two tasks in the job graph, one of which is getting the input from the source and selecting the appropriate fields (all of them, in this case, since we did `select *`), and the other task is computing the grouped aggregation.
+
+## Checkpoints and Recovery
+In order to be reliable Flink relies in snapshots of its state. All snapshots are stored in durable, distributed file system, such as S3.
+
+### Snapshots
+These snapshots come in two different formats:
+- **checkpoints**: is an automatic snapshot created and handle by Flink for the purpose of automatic recovery from failures i.e.: a node fail requiring a new one to be deployed to continue processing. Flink takes periodic snapshots.
+- **savepoints**: is write in a format that's better for operational flexibility to enable manual operational tasks such as deploying a new Flink version or deploying a new version of your application, i.e.: migrating some existing Flink state, this is only allowed with **savepoints**.
+
+### Recovery
+For recovering, Flink uses **checkpoints**. The snapshots "table" capture the offsets that the source produce and are being processed by partition and Flink does not process nothing passing those offsets. Then the sink register all transactions IDs for each snapshot of anything processed and commited until and not passing the last offset registered in the snapshot.
+- Flink guarantees exactly-once delivery with recovery.
+- Recovery involves restarting the entire Flink cluster from the most recent snapshot, not just the node that failed.
 
 ## Stateful vs Stateless
 **Stateless** operations doesn't required to store information in a state, they can be process in memory on the fly.
