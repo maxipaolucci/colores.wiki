@@ -8,6 +8,9 @@
 * [SQL](./flink_sql)
 * [Theory](./flink_theory)
 
+## Tutorials
+* [Tutorials](https://developer.confluent.io/tutorials/#master-advanced-concepts): different tutorials on how to use Flink for things like write aggregations, joins, tumbling windows, hopping windows, cumulating windows, splitting event streams and more. 
+
 ## Flink Faker
 * [Source](https://github.com/knaufk/flink-faker)
 * [How to use it](https://developer.confluent.io/courses/apache-flink/stream-processing-exercise/#experiment-with-batch-and-streaming)
