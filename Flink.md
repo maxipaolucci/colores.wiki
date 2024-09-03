@@ -13,6 +13,7 @@
 * [General purpose](https://developer.confluent.io/tutorials/#master-advanced-concepts): different tutorials on how to use Flink for things like write aggregations, joins, tumbling windows, hopping windows, cumulating windows, splitting event streams and more. 
 
 ### Courses
+* [Apache Flink 101](https://developer.confluent.io/courses/apache-flink/intro/)
 * [Building Apache Flink Applications in Java](https://developer.confluent.io/courses/flink-java/overview/)
 
 ## Flink Faker
