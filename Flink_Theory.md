@@ -100,6 +100,14 @@ What you're seeing is that the table returned by the `TUMBLE` function has `wind
 
 `GROUP BY window_start` aggregates together all of the pageview events assigned to each window, making it easy to compute any type of aggregation function on these windows, such as counting.
 
+There are different types of windowing:
+- **Tumble**: windows have a fixed intervals and do not overlap.
+- **Hop**: windows have a fixed intervals and overlap
+- **Cumulate**: tumbling windows with early firing in a fixed window interval. 
+- **Session**: The `SESSION` function groups elements by sessions of activity. In contrast to `TUMBLE` windows and `HOP` windows, session windows do not overlap and do not have a fixed start and end time. Instead, a session window closes when it doesn’t receive elements for a certain period of time, i.e., when a gap of inactivity occurred. A session window should be configured with a static session gap which defines how long the period of inactivity is. When this period expires, the current session closes and subsequent elements are assigned to a new session window.
+
+Read more and see some example images of [Windowing types](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/dev/table/sql/queries/window-tvf/) on that link.
+
 Further reading
 * [Time attributes](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/concepts/time_attributes/)
 * [Example queries for windowing](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/sql/queries/window-agg/)
