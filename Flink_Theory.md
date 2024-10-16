@@ -121,7 +121,7 @@ Further reading
 The problem is that working with **event time** could yield to out of order events if the processing for an earlier event takes longer than the processing for a later one. The solution for this problem, only occasioned by using **event time** streaming can be solved using what it is called **[watermarks](#watermarks)** 
 
 ## Watermarks
-The main role of watermarks is to enable time-baed operations, like windowing, to produce the results when the time is right. Otherwise, when th stream is out-of-order, it can be difficult to know how long to wait for events that may, or may not, still arrive.
+The main role of watermarks is to enable time-based operations, like windowing, to produce the results when the time is right. Otherwise, when the stream is out-of-order, it can be difficult to know how long to wait for events that may, or may not, still arrive.
 
 When using **event time** based timestamp for [windowing](#windowing), watermarks are used to solve the possibly "out of order" of events happening while events goes through different processing times by parallel [processor steps](#processor-steps) in your application. [See course explanation here](https://youtu.be/sdhwpUAjqaI?si=4ssTGBTRrIoCrlvK&t=54).
 
@@ -131,9 +131,9 @@ In the following image the out-of-orderness assumption made is 5 minutes.
 ![image](https://github.com/user-attachments/assets/a67d0e56-7ff2-4422-9ff2-83c316dca30f)
 
 In the previous image the assumed out-of-orderness made of 5 minutes worked perfectly, but could not be always the case.
-* using 5 minutes is for the purpose of the example, but it is exagerated, results will take 5 minutes longer to produce results.
+* using 5 minutes is for the purpose of the example, but it is exaggerated, results will take 5 minutes longer to produce results.
 * the actual formula Flink uses is: `max_timestamp - out_of_orderness - 1ms`
-* Thechnically speaking, there's always a watermark. If you see in the metrics, you may see -9223372036854775808, this is a very small number used by Flink implementation if not defined. I means the watermark generator hasn't seen any event yet.
+* Technically speaking, there's always a watermark. If you see in the metrics, you may see -9223372036854775808, this is a very small number used by Flink implementation if not defined. I means the watermark generator hasn't seen any event yet.
 
 ### Usage
 To define a watermark we do something like
