@@ -156,6 +156,42 @@ The `MEASURES` clause is defining the columns that will be included in the resul
 While the query above is running, take a look in the Flink UI, which is at http://localhost:8081/. When you examine the job for this query, you will see that it has watermarks, and they are advancing:
 ![image](https://github.com/user-attachments/assets/09ed9670-fbaf-433a-b47a-06af92a67039)
 
+## Protobuf Mappings
+When mapping protobuf nested messages to Flink SQL fields use `ROW<>`
+i.e.
+```proto
+syntax = "proto3";
+
+message Address {
+  string street = 1;
+  string city = 2;
+  int32 zip_code = 3;
+}
+
+message Person {
+  string name = 1;
+  int32 age = 2;
+  Address address = 3;  // Nested message
+}
+```
+maps to 
+```sql
+-- creation
+CREATE TABLE person_table (
+  name STRING,
+  age INT,
+  address ROW<street STRING, city STRING, zip_code INT>  -- Nested message as ROW
+) WITH (
+  ...
+  'protobuf.message-class' = 'com.example.Person',  -- Fully qualified class name of the outer Protobuf message
+  ...
+);
+
+-- read
+SELECT name, address.city FROM person_table;
+SELECT * FROM person_table WHERE address.zip_code = 12345;
+```
+
 ## Select
 ### Select 10 rows from table
 This creates a job with a single "processor step" (see [theory](./flink_theory#processor-steps))
