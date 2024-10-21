@@ -176,8 +176,10 @@ select <COLUMN_A>, count(*) from <TABLE_NAME> group by <COLUMN_A>;
 ```
 
 ## Show
-### Show tables
-Shows a list of all tables in Flink.
 ```sql
+-- Shows a list of all tables in Flink cluster.
 show tables;
+
+-- Shows a list of all jobs in Flink cluster.
+show jobs;
 ```
