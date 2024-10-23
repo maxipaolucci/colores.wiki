@@ -218,4 +218,7 @@ show tables;
 
 -- Shows a list of all jobs in Flink cluster.
 show jobs;
+
+-- Show a list of all available Flink functions out of the box.
+show functions;
 ```
