@@ -221,4 +221,7 @@ show jobs;
 
 -- Show a list of all available Flink functions out of the box.
 show functions;
+
+-- Show create table command
+show create table <TABLE_NAME>;
 ```
