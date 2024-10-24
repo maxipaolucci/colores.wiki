@@ -214,14 +214,14 @@ select <COLUMN_A>, count(*) from <TABLE_NAME> group by <COLUMN_A>;
 ## Show
 ```sql
 -- Shows a list of all tables in Flink cluster.
-show tables;
+SHOW TABLES;
 
 -- Shows a list of all jobs in Flink cluster.
-show jobs;
+SHOW JOBS;
 
 -- Show a list of all available Flink functions out of the box.
-show functions;
+SHOW FUNCTIONS;
 
 -- Show create table command
-show create table <TABLE_NAME>;
+SHOW CREATE TABLE <TABLE_NAME>;
 ```
